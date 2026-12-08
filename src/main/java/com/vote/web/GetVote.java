@@ -68,10 +68,13 @@ public class GetVote extends HttpServlet {
 		request.setCharacterEncoding("UTF-8");
 		String voteStr = request.getParameter("r");
 
-		String sql = "INSERT INTO VOTES(RESULT) VALUES('"+voteStr+"')";
-		System.out.println("sql:" + sql);
-		
-		int retVal = DBManage.doUpdate(sql);
+		int retVal = 0;
+		if(voteStr!=null && voteStr.length()>0) {
+			String sql = "INSERT INTO VOTES(RESULT) VALUES('"+voteStr+"')";
+			System.out.println("sql:" + sql);
+			
+			retVal = DBManage.doUpdate(sql);
+		}
 
 		response.setContentType("text/plain");
 		response.setCharacterEncoding("utf-8");

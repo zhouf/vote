@@ -5,9 +5,8 @@ import java.sql.DriverManager;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
+import javax.sql.rowset.RowSetProvider;
 import javax.sql.rowset.WebRowSet;
-
-import com.sun.rowset.WebRowSetImpl;
 
 public class DBManage {
 	static int connCount = 0;
@@ -21,7 +20,7 @@ public class DBManage {
 		Connection conn = null;
 		try {
 			//根据连接配置获取数据库连接
-			Class.forName("org.hsqldb.jdbcDriver").newInstance();
+			Class.forName("org.hsqldb.jdbcDriver");
 			
 			//使用内存数据库
 			conn = DriverManager.getConnection("jdbc:hsqldb:mem:votedb", "sa", "");
@@ -83,7 +82,7 @@ public class DBManage {
 		WebRowSet wrs = null;
 		try {
 			ResultSet rs = conn.createStatement().executeQuery(sql);
-			wrs = new WebRowSetImpl();
+			wrs = RowSetProvider.newFactory().createWebRowSet();
 			wrs.populate(rs);
 			rs.close();
 		} catch (SQLException e) {
