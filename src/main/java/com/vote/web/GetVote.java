@@ -69,17 +69,29 @@ public class GetVote extends HttpServlet {
 		String voteStr = request.getParameter("r");
 
 		int retVal = 0;
-		if(voteStr!=null && voteStr.length()>0) {
-			String sql = "INSERT INTO VOTES(RESULT) VALUES('"+voteStr+"')";
-			System.out.println("sql:" + sql);
-			
-			retVal = DBManage.doUpdate(sql);
+		if (voteStr != null && voteStr.length() > 0) {
+		    if ("1".equals(voteStr) || "赞成".equals(voteStr)) {
+		        voteStr = "赞成";
+		    } else if ("2".equals(voteStr) || "反对".equals(voteStr)) {
+		        voteStr = "反对";
+		    } else if ("3".equals(voteStr) || "弃权".equals(voteStr)) {
+		        voteStr = "弃权";
+		    } else {
+		        System.out.println("非法的 voteStr 值: " + voteStr);
+		        retVal = -1;
+		    }
+
+		    // 只有合法值才入库
+		    if (retVal != -1) {
+		        String sql = "INSERT INTO VOTES(RESULT) VALUES('" + voteStr + "')";
+		        System.out.println("vote: " + voteStr);
+		        retVal = DBManage.doUpdate(sql);
+		    }
 		}
 
 		response.setContentType("text/plain");
 		response.setCharacterEncoding("utf-8");
 		PrintWriter out = response.getWriter();
-		
 		out.print("vote finished!" + retVal);
 		out.flush();
 		out.close();

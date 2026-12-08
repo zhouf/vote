@@ -82,7 +82,7 @@ public class WebVote extends HttpServlet {
 			e.printStackTrace();
 		}
 		String sql = "INSERT INTO VOTES(RESULT) VALUES('"+voteStr+"')";
-		System.out.println("sql:" + sql);
+		System.out.println("vote= " + voteStr);
 		
 		DBManage.doUpdate(conn,sql);
 		DBManage.closeConnection(conn);
